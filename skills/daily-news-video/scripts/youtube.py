@@ -7,12 +7,20 @@ from common import PRIVATE, die, load, save
 
 # One permission covers uploads, playlists, thumbnails and captions.
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
-SECRET = PRIVATE / "client_secret.json"
+
+
+def _handle(cfg):
+    return cfg["channel"]["handle"].lstrip("@").lower()
 
 
 def _token(cfg):
-    handle = cfg["channel"]["handle"].lstrip("@").lower()
-    return PRIVATE / f"token-{handle}.json"
+    return PRIVATE / f"token-{_handle(cfg)}.json"
+
+
+def secret(cfg):
+    """A channel may have its own client file; channels of one Google account can share client_secret.json."""
+    own = PRIVATE / f"client_secret-{_handle(cfg)}.json"
+    return own if own.exists() else PRIVATE / "client_secret.json"
 
 
 def connect(cfg, interactive=False):
@@ -31,10 +39,10 @@ def connect(cfg, interactive=False):
     if not cred or not cred.valid:
         if not interactive:
             die("Not signed in to YouTube, or the sign-in expired. Run: news.py login")
-        if not SECRET.exists():
-            die(f"Put the OAuth client file from Google Cloud at {SECRET} (see references/youtube-setup.md)")
+        if not secret(cfg).exists():
+            die(f"Put the OAuth client file from Google Cloud at {secret(cfg)} (see references/youtube-setup.md)")
         from google_auth_oauthlib.flow import InstalledAppFlow
-        cred = InstalledAppFlow.from_client_secrets_file(str(SECRET), SCOPES).run_local_server(port=0, prompt="consent select_account")
+        cred = InstalledAppFlow.from_client_secrets_file(str(secret(cfg)), SCOPES).run_local_server(port=0, prompt="consent select_account")
     PRIVATE.mkdir(parents=True, exist_ok=True)
     yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
     me = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])

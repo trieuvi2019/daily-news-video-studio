@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Daily news video studio.
 
-  news.py init [folder] [--lang en|vi]   make a working folder with config.json
+  news.py init [folder] [--lang en|vi] [--name N] [--handle @H] [--channel-id ID] [--timezone Z]
+                                         make a working folder with config.json
   news.py collect [section ...]          start a run: read the feeds, group and rank the stories
   news.py read <section> <story id ...>  save the articles behind the chosen stories
        ... script.json is written here, see references/script-format.md ...
@@ -14,14 +15,15 @@
   news.py brand                          draw the channel picture and banner
 Every command takes --dir <working folder> and --run <run name>; the newest run is the default.
 """
-import argparse, shutil, sys
+import argparse, sys
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 for s in (sys.stdout, sys.stderr):
     s.reconfigure(encoding="utf-8")
 
-from common import ASSETS, Work, die  # noqa: E402
+from common import ASSETS, Work, die, load, save  # noqa: E402
 
 
 def report(errors, notes):
@@ -39,6 +41,10 @@ def main():
     p.add_argument("--dir", default=".")
     p.add_argument("--run")
     p.add_argument("--lang", default="en", choices=["en", "vi"])
+    p.add_argument("--name", help="init: channel name")
+    p.add_argument("--handle", help="init: channel handle, such as @example")
+    p.add_argument("--channel-id", help="init: channel ID (UC...), which survives a change of handle")
+    p.add_argument("--timezone", help="init: such as Europe/Paris")
     p.add_argument("--draft", action="store_true")
     p.add_argument("--again", action="store_true", help="media: search again even where files exist")
     p.add_argument("--privacy", choices=["public", "unlisted", "private"])
@@ -48,7 +54,17 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         if (d / "config.json").exists():
             die(f"{d / 'config.json'} already exists; it was left as it is")
-        shutil.copy(ASSETS / f"config.{a.lang}.json", d / "config.json")
+        cfg = load(ASSETS / f"config.{a.lang}.json")
+        if a.timezone:
+            try:
+                ZoneInfo(a.timezone)
+            except (ZoneInfoNotFoundError, ValueError):
+                die(f"Unknown time zone {a.timezone}. Use a name such as Europe/Paris")
+            cfg["timezone"] = a.timezone
+        for key, value in (("name", a.name), ("handle", a.handle and "@" + a.handle.lstrip("@")), ("id", a.channel_id)):
+            if value:
+                cfg["channel"][key] = value
+        save(d / "config.json", cfg)
         (d / ".gitignore").write_text("runs/\nseen.json\nclient_secret*.json\ntoken*.json\n", encoding="utf-8")
         return print("Created", d / "config.json")
     work = Work(a.dir)

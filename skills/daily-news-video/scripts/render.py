@@ -392,7 +392,9 @@ def build(work, run, section, draft=False):
     silent.unlink(); wav.unlink()
 
     (folder / "captions.srt").write_text("\n".join(f"{i}\n{clock(a)} --> {clock(b)}\n" + "\n".join(p) + "\n" for i, (a, b, p) in enumerate(caps, 1)), encoding="utf-8")
-    thumb(folder, script, bank, cfg, sec)
+    used = thumb(folder, script, bank, cfg, sec)
+    if used:  # the thumbnail's picture needs its credit too
+        credits.append(used)
     text = describe(script, credits, chapters, cfg, sec)
     (folder / "description.txt").write_text(text, encoding="utf-8")
     save(folder / "built.json", {"seconds": round(total, 1), "draft": draft, "credits": len(credits)})
@@ -404,7 +406,7 @@ def thumb(folder, script, bank, cfg, sec):
     from media import still
     th = script.get("thumbnail", {})
     v = th.get("show") or script.get("show") or next((l["show"] for s in script["stories"] for l in s["lines"] if ask(l.get("show") or {})), None)
-    c = (bank.get(key(v)) or []) if v and ask(v) else []
+    c = (bank.get(key(v)) or []) if v and ask(v) else None
     if c:
         c = c[min(v.get("pick", 0), len(c) - 1)]
         pic = still(folder / "media" / c["file"], v.get("start", 0) + 1)
@@ -413,6 +415,7 @@ def thumb(folder, script, bank, cfg, sec):
     else:
         pic = art.backdrop(sec["color"])
     art.thumbnail(pic, th.get("text") or script["stories"][0]["headline"], th.get("kicker") or sec["name"], cfg["channel"]["name"], sec["color"]).save(folder / "thumbnail.jpg", quality=92)
+    return c or None
 
 
 def describe(script, credits, chapters, cfg, sec):

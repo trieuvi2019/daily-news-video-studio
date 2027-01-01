@@ -1,5 +1,5 @@
 """Paths, settings, HTTP and small helpers shared by every step."""
-import json, os, re, sys, threading, time
+import json, os, re, shutil, sys, threading, time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -11,7 +11,24 @@ SKILL = Path(__file__).resolve().parent.parent
 ASSETS = SKILL / "assets"
 # Keys, sign-in tokens and voice models live in the home folder, never in a project or a repository.
 PRIVATE = Path(os.environ.get("DAILY_NEWS_HOME", Path.home() / ".daily-news-video"))
-VERSION = "1.0"
+VERSION = "1.1"
+
+
+def _refresh_path():
+    """A program installed after this shell was opened is missing from PATH on Windows; read the saved PATH again."""
+    if os.name != "nt" or shutil.which("ffmpeg"):
+        return
+    import winreg
+    for root, sub in ((winreg.HKEY_CURRENT_USER, "Environment"),
+                      (winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment")):
+        try:
+            with winreg.OpenKey(root, sub) as k:
+                os.environ["PATH"] += os.pathsep + os.path.expandvars(winreg.QueryValueEx(k, "Path")[0])
+        except OSError:
+            pass
+
+
+_refresh_path()
 
 
 def die(msg):
