@@ -1,6 +1,6 @@
 # config.json
 
-- `channel`: `name`, `handle` and `tagline`. Uploads stop if the signed-in channel has another handle.
+- `channel`: `name`, `handle`, `tagline` and optionally `id`. Uploads stop if the signed-in channel matches neither the handle nor the ID.
 - `language`, `timezone`, `date_format`.
 - `voice`: `engine` is `kokoro` (runs on your computer, no account; voices such as `af_heart`, `am_michael`, `bf_emma`, `bm_george`; for British voices set `lang` to `en-gb`) or `edge` (Microsoft's online voices for many languages, for example `vi-VN-HoaiMyNeural`; an unofficial route, so read Microsoft's terms before commercial use). `speed` 0.9 to 1.1. `respell` maps a written word to a spoken spelling.
 - `media`: `providers` can also include `nasa`, and `openverse`, which allows only about ten searches a day without an account. `allow_share_alike: false` leaves out CC BY-SA files if you want to avoid that licence.
