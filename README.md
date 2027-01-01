@@ -30,7 +30,9 @@ In Claude Code:
 
 Or copy the folder `skills/daily-news-video` into `~/.claude/skills/`.
 
-You need Python 3.10 or newer and [FFmpeg](https://ffmpeg.org/download.html) on the PATH. Then tell Claude: *"Set up a daily news channel in this folder."* The voice model (about 340 MB) is downloaded once and runs on your computer. No paid API is needed.
+You need Python 3.10 or newer. Then tell Claude, in any project: *"Set up a daily news channel in this folder."* Claude checks the computer, asks before installing [FFmpeg](https://ffmpeg.org/download.html) and the voice (about 340 MB, runs on your computer), and walks you through to the first private upload. No paid API is needed. To do it by hand: `python skills/daily-news-video/scripts/setup.py --help`.
+
+**Several channels?** Give each one its own folder. They share one installation, and each keeps its own settings, sign-in and history.
 
 To upload, connect your channel once by following [this guide](skills/daily-news-video/references/youtube-setup.md). To run it every day, see [scheduling](skills/daily-news-video/references/schedule.md).
 

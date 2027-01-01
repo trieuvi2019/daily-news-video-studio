@@ -30,7 +30,9 @@ Trong Claude Code:
 
 Hoặc chép thư mục `skills/daily-news-video` vào `~/.claude/skills/`.
 
-Máy cần Python 3.10 trở lên và [FFmpeg](https://ffmpeg.org/download.html). Sau đó nhắn Claude: *"Thiết lập kênh tin tức hằng ngày trong thư mục này."* Muốn bản tin tiếng Việt thì nói thêm; cấu hình tiếng Việt có sẵn.
+Máy cần Python 3.10 trở lên. Sau đó, trong bất kỳ dự án nào, nhắn Claude: *"Thiết lập kênh tin tức hằng ngày trong thư mục này."* Claude sẽ kiểm tra máy, hỏi bạn trước khi cài [FFmpeg](https://ffmpeg.org/download.html) và giọng đọc (khoảng 340 MB, chạy ngay trên máy), rồi dẫn bạn đến video riêng tư đầu tiên. Muốn bản tin tiếng Việt thì nói thêm; cấu hình tiếng Việt có sẵn.
+
+**Có nhiều kênh?** Mỗi kênh dùng một thư mục riêng. Các kênh dùng chung một bộ cài, còn cấu hình, đăng nhập và lịch sử tin thì tách riêng.
 
 Để đăng video, bạn kết nối kênh một lần theo [hướng dẫn này](skills/daily-news-video/references/youtube-setup.md). Để chạy hằng ngày, xem [phần lên lịch](skills/daily-news-video/references/schedule.md).
 
