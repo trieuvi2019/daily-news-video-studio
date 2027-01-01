@@ -1,6 +1,6 @@
 {
   "name": "daily-news-video-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Collects the day's news, writes a fact-checked script, finds reusable footage, renders a video per section and files it in its YouTube playlist.",
   "author": { "name": "trieuvi2019", "url": "https://github.com/trieuvi2019" },
   "homepage": "https://github.com/trieuvi2019/daily-news-video-studio",
