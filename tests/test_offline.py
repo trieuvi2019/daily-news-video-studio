@@ -21,6 +21,7 @@ TEXT = ("The town of Exampleville opened a new bridge on Friday after 3 years of
 
 def script():
     return {"title": "Exampleville Opens Its Bridge", "hook": "Exampleville has a bridge.", "description": "A test.", "outro": "Goodbye.",
+            "thumbnail": {"text": "Open at last", "show": {"article": "Cover", "pick": 0}},
             "stories": [{"id": "world-01", "headline": "A new bridge for Exampleville", "sources": [{"outlet": "One", "url": A}, {"outlet": "Two", "url": B}], "lines": [
                 {"say": "Exampleville can finally use its bridge.", "show": {"map": {"lat": 48.9, "lon": 2.3, "label": "Exampleville", "span": 30, "countries": ["FRA"]}}},
                 {"say": "It took 3 years to build.", "show": {"article": "Bridge", "pick": 0}},
@@ -31,8 +32,14 @@ def script():
 
 def main():
     tmp = Path(tempfile.mkdtemp())
-    subprocess.run([sys.executable, str(SCRIPTS / "news.py"), "init", str(tmp / "w")], check=True)
+    subprocess.run([sys.executable, str(SCRIPTS / "news.py"), "init", str(tmp / "w"), "--name", "Test", "--handle", "Test-One", "--timezone", "Asia/Tokyo"], check=True)
     work = Work(tmp / "w")
+    assert work.cfg["channel"]["handle"] == "@Test-One" and str(work.tz) == "Asia/Tokyo"
+    youtube.PRIVATE = tmp
+    assert youtube.secret(work.cfg).name == "client_secret.json"
+    (tmp / "client_secret-test-one.json").write_text("{}")
+    assert youtube.secret(work.cfg).name == "client_secret-test-one.json"
+    subprocess.run([sys.executable, str(SCRIPTS / "setup.py"), "--check", str(tmp / "w")], check=True)
     run = work.new_run()
     f = run / "world"
     (f / "media").mkdir(parents=True)
@@ -45,7 +52,9 @@ def main():
     put("articles.json", {u: {"story": "world-01", "outlet": o, "title": "Bridge opens", "text": TEXT} for o, u in (("One", A), ("Two", B))})
     Image.fromarray(np.random.default_rng(1).integers(0, 255, (54, 96, 3), np.uint8)).resize((1600, 900)).save(f / "media/b.jpg")
     put("media.json", {key({"article": "Bridge"}): [{"provider": "Test", "kind": "image", "url": "x", "page": "https://example.org/p", "title": "Bridge",
-                                                      "author": "A. Person", "license": "CC0", "date": "", "about": "", "file": "b.jpg"}]})
+                                                      "author": "A. Person", "license": "CC0", "date": "", "about": "", "file": "b.jpg"}],
+                       key({"article": "Cover"}): [{"provider": "Test", "kind": "image", "url": "y", "page": "https://example.org/q", "title": "Cover",
+                                                     "author": "T. Humb", "license": "CC BY 4.0", "date": "", "about": "", "file": "b.jpg"}]})
 
     def errors(change=None):
         s = script()
@@ -75,7 +84,7 @@ def main():
     info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width", "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=True).stdout
     assert "h264,1280" in info and "aac" in info, info
     text = (f / "description.txt").read_text(encoding="utf-8")
-    assert A in text and "A. Person" in text and (f / "thumbnail.jpg").stat().st_size > 20000
+    assert A in text and "A. Person" in text and "T. Humb" in text and (f / "thumbnail.jpg").stat().st_size > 20000
     print("OK")
 
 
