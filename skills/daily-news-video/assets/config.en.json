@@ -1,0 +1,298 @@
+{
+ "language": "en",
+ "timezone": "UTC",
+ "date_format": "%d %B %Y",
+ "contact": "",
+ "channel": {
+  "name": "Your Channel",
+  "handle": "@yourhandle",
+  "tagline": "World news, sport, weather and culture in a few minutes"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "af_heart",
+  "lang": "en-us",
+  "speed": 1.0,
+  "respell": {}
+ },
+ "music_bed": true,
+ "media": {
+  "providers": [
+   "commons"
+  ],
+  "allow_share_alike": true,
+  "keep": 4
+ },
+ "youtube": {
+  "privacy": "private",
+  "hold_minutes": 0,
+  "notify": true,
+  "synthetic_media": false
+ },
+ "labels": {
+  "headlines": "Headlines",
+  "sources": "SOURCES",
+  "pictures": "PICTURES AND FOOTAGE (reused under their licences, cropped to fit)",
+  "file_photo": "File photo",
+  "file_video": "File footage",
+  "map_credit": "Map: Natural Earth",
+  "weather_credit": "Forecast: MET Norway, CC BY 4.0 · Map: Natural Earth",
+  "map_note": "Maps: Natural Earth, showing its default boundaries. Forecasts: MET Norway, CC BY 4.0.",
+  "method": "Written from the sources above with AI assistance and read by a computer voice. Pictures marked FILE were not taken at the event. Found a mistake? Tell us in the comments and we will correct it.",
+  "end_1": "Every source is linked in the description.",
+  "end_2": "Found a mistake? Tell us in the comments and we will correct it."
+ },
+ "sections": [
+  {
+   "id": "world",
+   "name": "World",
+   "playlist": "World: Politics & Conflict",
+   "about": "Politics, diplomacy and conflict, with every source linked.",
+   "color": "#e4572e",
+   "category": 25,
+   "min_sources": 2,
+   "stories": 5,
+   "max_age_hours": 30,
+   "skip": [
+    "/video/",
+    "/live/",
+    "/opinion",
+    "/commentisfree/",
+    "/gallery/",
+    "/podcast",
+    "quiz",
+    "/sport/",
+    "/football/",
+    "/lifeandstyle/",
+    "/culture/"
+   ],
+   "feeds": [
+    {
+     "name": "BBC News",
+     "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+     "name": "DW",
+     "url": "https://rss.dw.com/rdf/rss-en-world"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/rss"
+    },
+    {
+     "name": "NPR",
+     "url": "https://feeds.npr.org/1004/rss.xml"
+    },
+    {
+     "name": "Sky News",
+     "url": "https://feeds.skynews.com/feeds/rss/world.xml"
+    },
+    {
+     "name": "UN News",
+     "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml"
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Sport",
+   "playlist": "Sport",
+   "about": "Results and stories from world sport.",
+   "color": "#2a9d6f",
+   "category": 17,
+   "min_sources": 1,
+   "stories": 5,
+   "max_age_hours": 30,
+   "skip": [
+    "/video/",
+    "/live/",
+    "/gallery/",
+    "/podcast",
+    "quiz",
+    "bett?ing",
+    "odds",
+    "fantasy"
+   ],
+   "feeds": [
+    {
+     "name": "BBC Sport",
+     "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/uk/sport/rss"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/espn/rss/news"
+    },
+    {
+     "name": "Sky Sports",
+     "url": "https://www.skysports.com/rss/12040"
+    },
+    {
+     "name": "CBS Sports",
+     "url": "https://www.cbssports.com/rss/headlines/",
+     "weight": 0.6
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "Weather",
+   "playlist": "Weather & Climate",
+   "about": "Severe weather, forecasts for major cities and climate news.",
+   "color": "#2f8fd8",
+   "category": 25,
+   "min_sources": 1,
+   "stories": 4,
+   "max_age_hours": 60,
+   "skip": [
+    "/video/",
+    "/live/",
+    "/commentisfree/",
+    "/gallery/",
+    "Green earthquake"
+   ],
+   "feeds": [
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/extreme-weather/rss"
+    },
+    {
+     "name": "GDACS",
+     "url": "https://www.gdacs.org/xml/rss.xml",
+     "weight": 0.5
+    },
+    {
+     "name": "NOAA National Hurricane Center",
+     "url": "https://www.nhc.noaa.gov/index-at.xml",
+     "weight": 0.5
+    },
+    {
+     "name": "BBC News",
+     "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+    }
+   ],
+   "cities": [
+    {
+     "name": "London",
+     "lat": 51.51,
+     "lon": -0.13
+    },
+    {
+     "name": "New York",
+     "lat": 40.71,
+     "lon": -74.01
+    },
+    {
+     "name": "Los Angeles",
+     "lat": 34.05,
+     "lon": -118.24
+    },
+    {
+     "name": "São Paulo",
+     "lat": -23.55,
+     "lon": -46.63
+    },
+    {
+     "name": "Lagos",
+     "lat": 6.52,
+     "lon": 3.38
+    },
+    {
+     "name": "Cairo",
+     "lat": 30.04,
+     "lon": 31.24
+    },
+    {
+     "name": "Johannesburg",
+     "lat": -26.2,
+     "lon": 28.05
+    },
+    {
+     "name": "Delhi",
+     "lat": 28.61,
+     "lon": 77.21
+    },
+    {
+     "name": "Moscow",
+     "lat": 55.76,
+     "lon": 37.62
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.87,
+     "lon": 151.21
+    }
+   ]
+  },
+  {
+   "id": "showbiz",
+   "name": "Showbiz",
+   "playlist": "Showbiz & Culture",
+   "about": "Film, television, music and culture.",
+   "color": "#b8459a",
+   "category": 24,
+   "min_sources": 1,
+   "stories": 5,
+   "max_age_hours": 36,
+   "skip": [
+    "/video/",
+    "/live/",
+    "/gallery/",
+    "/podcast",
+    "quiz",
+    "review"
+   ],
+   "feeds": [
+    {
+     "name": "BBC News",
+     "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/culture/rss"
+    },
+    {
+     "name": "Variety",
+     "url": "https://variety.com/feed/"
+    },
+    {
+     "name": "The Hollywood Reporter",
+     "url": "https://www.hollywoodreporter.com/feed/"
+    },
+    {
+     "name": "Deadline",
+     "url": "https://deadline.com/feed/"
+    },
+    {
+     "name": "Billboard",
+     "url": "https://www.billboard.com/feed/"
+    },
+    {
+     "name": "Sky News",
+     "url": "https://feeds.skynews.com/feeds/rss/entertainment.xml"
+    }
+   ]
+  }
+ ]
+}

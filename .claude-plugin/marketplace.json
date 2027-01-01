@@ -1,0 +1,12 @@
+{
+  "name": "daily-news-studio",
+  "description": "Daily news bulletins from real, sourced news, uploaded to YouTube",
+  "owner": { "name": "trieuvi2019" },
+  "plugins": [
+    {
+      "name": "daily-news-video-studio",
+      "source": "./",
+      "description": "Collects the day's news, writes a fact-checked script, finds reusable footage, renders a video per section and files it in its YouTube playlist."
+    }
+  ]
+}

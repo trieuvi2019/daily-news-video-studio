@@ -1,0 +1,229 @@
+{
+ "language": "vi",
+ "timezone": "Asia/Ho_Chi_Minh",
+ "date_format": "%d/%m/%Y",
+ "contact": "",
+ "channel": {
+  "name": "Tên kênh",
+  "handle": "@tenkenh",
+  "tagline": "Tin thế giới, thể thao, thời tiết và giải trí trong vài phút"
+ },
+ "voice": {
+  "engine": "edge",
+  "name": "vi-VN-HoaiMyNeural",
+  "speed": 1.0,
+  "respell": {}
+ },
+ "music_bed": true,
+ "media": {
+  "providers": [
+   "commons"
+  ],
+  "allow_share_alike": true,
+  "keep": 4
+ },
+ "youtube": {
+  "privacy": "private",
+  "hold_minutes": 0,
+  "notify": true,
+  "synthetic_media": false
+ },
+ "labels": {
+  "headlines": "Điểm tin",
+  "sources": "NGUỒN TIN",
+  "pictures": "HÌNH ẢNH (dùng lại theo giấy phép, đã cắt khung)",
+  "file_photo": "Ảnh tư liệu",
+  "file_video": "Video tư liệu",
+  "map_credit": "Bản đồ: Natural Earth",
+  "weather_credit": "Dự báo: MET Norway, CC BY 4.0 · Bản đồ: Natural Earth",
+  "map_note": "Bản đồ: Natural Earth, theo đường ranh giới mặc định của họ. Dự báo: MET Norway, CC BY 4.0.",
+  "method": "Bài viết dựa trên các nguồn ở trên, có AI hỗ trợ, giọng đọc máy. Hình có nhãn TƯ LIỆU không chụp tại sự kiện. Nếu thấy sai sót, xin góp ý trong phần bình luận để kênh sửa.",
+  "end_1": "Mọi nguồn tin đều có trong phần mô tả.",
+  "end_2": "Nếu thấy sai sót, xin góp ý trong phần bình luận."
+ },
+ "sections": [
+  {
+   "id": "world",
+   "name": "Thế giới",
+   "playlist": "Chính trị & Chiến sự",
+   "about": "Chính trị, ngoại giao và chiến sự, có dẫn nguồn.",
+   "color": "#e4572e",
+   "category": 25,
+   "min_sources": 2,
+   "stories": 5,
+   "max_age_hours": 30,
+   "skip": [
+    "/video",
+    "podcast",
+    "Green earthquake"
+   ],
+   "feeds": [
+    {
+     "name": "VnExpress",
+     "url": "https://vnexpress.net/rss/the-gioi.rss"
+    },
+    {
+     "name": "Tuổi Trẻ",
+     "url": "https://tuoitre.vn/rss/the-gioi.rss"
+    },
+    {
+     "name": "Thanh Niên",
+     "url": "https://thanhnien.vn/rss/the-gioi.rss"
+    },
+    {
+     "name": "Dân trí",
+     "url": "https://dantri.com.vn/rss/the-gioi.rss"
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Thể thao",
+   "playlist": "Thể thao",
+   "about": "Tin và kết quả thể thao.",
+   "color": "#2a9d6f",
+   "category": 17,
+   "min_sources": 1,
+   "stories": 5,
+   "max_age_hours": 30,
+   "skip": [
+    "/video",
+    "podcast",
+    "Green earthquake"
+   ],
+   "feeds": [
+    {
+     "name": "VnExpress",
+     "url": "https://vnexpress.net/rss/the-thao.rss"
+    },
+    {
+     "name": "Tuổi Trẻ",
+     "url": "https://tuoitre.vn/rss/the-thao.rss"
+    },
+    {
+     "name": "Thanh Niên",
+     "url": "https://thanhnien.vn/rss/the-thao.rss"
+    },
+    {
+     "name": "Dân trí",
+     "url": "https://dantri.com.vn/rss/the-thao.rss"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "Thời tiết",
+   "playlist": "Thời tiết & Thiên tai",
+   "about": "Dự báo, thiên tai và khí hậu.",
+   "color": "#2f8fd8",
+   "category": 25,
+   "min_sources": 1,
+   "stories": 4,
+   "max_age_hours": 60,
+   "skip": [
+    "/video",
+    "podcast",
+    "Green earthquake"
+   ],
+   "feeds": [
+    {
+     "name": "GDACS",
+     "url": "https://www.gdacs.org/xml/rss.xml"
+    },
+    {
+     "name": "VnExpress",
+     "url": "https://vnexpress.net/rss/thoi-su.rss"
+    },
+    {
+     "name": "Tuổi Trẻ",
+     "url": "https://tuoitre.vn/rss/thoi-su.rss"
+    },
+    {
+     "name": "Dân trí",
+     "url": "https://dantri.com.vn/rss/thoi-su.rss"
+    }
+   ],
+   "cities": [
+    {
+     "name": "Hà Nội",
+     "lat": 21.03,
+     "lon": 105.85
+    },
+    {
+     "name": "Đà Nẵng",
+     "lat": 16.05,
+     "lon": 108.2
+    },
+    {
+     "name": "TP HCM",
+     "lat": 10.78,
+     "lon": 106.7
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69
+    },
+    {
+     "name": "Bangkok",
+     "lat": 13.75,
+     "lon": 100.5
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.87,
+     "lon": 151.21
+    },
+    {
+     "name": "London",
+     "lat": 51.51,
+     "lon": -0.13
+    },
+    {
+     "name": "New York",
+     "lat": 40.71,
+     "lon": -74.01
+    }
+   ]
+  },
+  {
+   "id": "showbiz",
+   "name": "Giải trí",
+   "playlist": "Showbiz & Giải trí",
+   "about": "Phim, nhạc và người nổi tiếng.",
+   "color": "#b8459a",
+   "category": 24,
+   "min_sources": 1,
+   "stories": 5,
+   "max_age_hours": 36,
+   "skip": [
+    "/video",
+    "podcast",
+    "Green earthquake"
+   ],
+   "feeds": [
+    {
+     "name": "VnExpress",
+     "url": "https://vnexpress.net/rss/giai-tri.rss"
+    },
+    {
+     "name": "Tuổi Trẻ",
+     "url": "https://tuoitre.vn/rss/giai-tri.rss"
+    },
+    {
+     "name": "Thanh Niên",
+     "url": "https://thanhnien.vn/rss/giai-tri.rss"
+    },
+    {
+     "name": "Dân trí",
+     "url": "https://dantri.com.vn/rss/giai-tri.rss"
+    }
+   ]
+  }
+ ]
+}

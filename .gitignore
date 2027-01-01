@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+seen.json
+client_secret*.json
+token*.json
+*.mp4
+*.onnx
+*.bin
+.DS_Store
+Thumbs.db
