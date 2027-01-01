@@ -1,6 +1,6 @@
 ---
 name: daily-news-video
-description: Makes daily news videos from real, sourced news and uploads them to YouTube. Gathers stories from news feeds, groups them by section (world politics and conflict, sport, weather, showbiz or any section you add), writes a fact-checked script, finds photos and footage that may legally be reused, adds a voice, captions, maps, chapters and a thumbnail, then files each video in its own playlist. Use when someone asks for a news video, a daily or hourly bulletin, a news channel, to automate a news channel, or says "làm video tin tức", "bản tin hôm nay", "đăng bản tin lên YouTube".
+description: Makes daily news videos from real, sourced news and uploads them to YouTube. Gathers stories from news feeds, groups them by section (world politics and conflict, sport, weather, showbiz or any section you add), writes a fact-checked script, finds photos and footage that may legally be reused, adds a voice, captions, maps, chapters and a thumbnail, then files each video in its own playlist. Use when someone asks for a news video, a daily or hourly bulletin, a news channel, to automate a news channel, or says "làm video tin tức", "bản tin hôm nay", "đăng bản tin lên YouTube", "thiết lập kênh tin tức".
 ---
 
 # Daily news video
@@ -11,13 +11,14 @@ Run everything as `python "${CLAUDE_SKILL_DIR}/scripts/news.py" <command> --dir 
 
 ## First time only
 
-1. Python 3.10 or newer and `ffmpeg` on the PATH. In a virtual environment: `pip install -r "${CLAUDE_SKILL_DIR}/requirements.txt"`.
-2. `news.py init <folder>` (add `--lang vi` for Vietnamese). Edit `config.json`: channel name and handle, time zone, sections, feeds, voice. See `references/config.md`.
+Setting up a channel in any project: follow `references/new-channel.md`. In short:
+
+1. `python "${CLAUDE_SKILL_DIR}/scripts/setup.py" --check <folder>` shows what is ready and what is missing. Without `--check` it makes a Python environment in `.daily-news-video` in the home folder and a `config.json` in the working folder (`--name`, `--handle`, `--timezone`, `--lang vi`). It prints the Python to use for `news.py` from then on. FFmpeg is installed separately, after the person agrees.
+2. Edit `config.json` where needed: sections, feeds, voice. See `references/config.md`.
 3. `news.py brand` draws a channel picture and banner.
-4. For uploads, the person follows `references/youtube-setup.md` once, then `news.py login`. Never ask for, type or print their password, client secret or token.
+4. For uploads, `references/youtube-setup.md` once, then `news.py login`. Never ask for, type or print a password, client secret or token.
 
 Videos can be made without step 4.
-
 ## Every bulletin
 
 1. **Collect.** `news.py collect` starts a run and writes `runs/<time>/<section>/stories.json`, ranked by how many outlets carry each story. Name sections to collect only those.
